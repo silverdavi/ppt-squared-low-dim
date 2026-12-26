@@ -1,0 +1,25 @@
+{
+  "title": "Exact rational trace-preserving PPT^2 counterexamples in dimensions 10 through 13",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "Self-contained integer certificates, pure-stdlib zero-float Python verification scripts, a 14-vector end-to-end adversarial tamper suite, standalone Lean 4.36.0 proofs, figures, and modular LaTeX manuscript source establishing exact rational, strictly positive-definite, trace-preserving single-channel counterexamples to the PPT^2 conjecture in dimensions d = 10, 11, 12, and 13, together with self-contained certificates for a dimension 14 single-channel square and a dimension 10 two-channel pair. Running ./run_all.sh replays AST audits, exact big-integer verification, adversarial tamper rejection, Lean 4.36.0 checking, SHA-256 verification, and manuscript generation with one command.",
+  "creators": [
+    {
+      "name": "Silver, David H.",
+      "orcid": "0000-0002-3071-304X",
+      "affiliation": "Remiza, Poughkeepsie, NY, USA"
+    }
+  ],
+  "keywords": [
+    "quantum information theory",
+    "PPT squared conjecture",
+    "positive partial transpose",
+    "entanglement-breaking channels",
+    "completely positive trace-preserving maps",
+    "entanglement witnesses",
+    "exact rational certificates",
+    "Lean 4"
+  ]
+}

@@ -1,0 +1,31 @@
+\section{Introduction}
+\label{sec:intro}
+
+For every local dimension \(d \in \{10, 11, 12, 13\}\), we construct an explicit rational, trace-preserving, positive-partial-transpose (\(\PPT\)) quantum channel \(\Phi_d : M_d(\C) \to M_d(\C)\) whose square \(\Phi_d^2 = \Phi_d \circ \Phi_d\) is not entanglement-breaking.
+Each channel has a strictly positive-definite rational Choi matrix \(J(\Phi_d) = D_d / N_d\) that is invariant under both partial transposes (\(\IPT\)) and strictly non-unital.
+At \(d = 10\), a single squared trace-preserving channel matches the local dimension of the September 2026 two-channel pair \citep{OpenAI2026}, lowering the single-channel trace-preserving \(\PPTsq\) upper bound from dimension \(\priorOpenAISqDim\) \citep{OpenAI2026} and the conditional dimension \(\priorPullagurlaSqDim\) bound \citep{Pullagurla2026} to the \(d = 10\) geometric floor of the \(M_{10} \to M_6 \to M_{10}\) exterior-square architecture (\cref{fig:ladder}).
+
+Christandl's \(\PPTsq\) conjecture \citep{Christandl2012} asked whether the composition of two \(\PPT\) channels is always entanglement-breaking.
+The conjecture is true for \(d = 2\) and \(d = 3\) \citep{ChristandlMullerHermesWolf2019,ChenYangTang2019}, asymptotically under iteration \citep{KennedyManorPaulsen2018}, and generically for independent random models \citep{CollinsHaydenNechita2017,CollinsYinZhong2018}, while \citet{MullerHermes2021} established tensor-square and Pauli-diagonal reductions.
+In September 2026, \citet{OpenAI2026} refuted the unrestricted conjecture with a two-channel trace-preserving \(\PPT\) pair at \(d = 10\) and a single-channel trace-preserving square at \(d = \priorOpenAISqDim\).
+\citet{Pullagurla2026} lowered the single-channel square to \(d = \priorPullagurlaSqDim\) conditional on Theorem~1.2 of \citet{OpenAI2026}, and \citet{Tomar2026} analyzed minimal dimensions for range-criterion exterior-power constructions.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_dimension_ladder}
+  \caption{\textbf{Single-channel trace-preserving \(\PPTsq\) counterexamples reach local dimension \(10\) with exact witness bit margins of \(+\marginBitsTen\) to \(+\marginBitsThirteen\) bits.}
+  \textbf{a}, Dimension status from \(d = 2\) to \(d = \priorOpenAISqDim\), showing proved dimensions \(d = 2, 3\) (sage moss), open gap \(d = 4\) to \(9\) (warm grey), the \(d = 10\) two-channel pair (dusty blue diamond), prior single-channel trace-preserving squares at \(d = \priorOpenAISqDim\) (filled dusty blue square) and conditional \(d = \priorPullagurlaSqDim^*\) (open dusty blue square), and exact rational squares verified here at \(d = 14\) (dusty blue circle) and \(d = 13, 12, 11, 10\) (terracotta circles) down to the \(d = 10\) dashed floor.
+  \textbf{b}, Exact witness ratio floor \(\lfloor \log_2(Q/P) \rfloor\) versus the \(\weightExp\)-bit complex block-positivity limit (gold line) across all six self-contained certificates in \texttt{data/}, with bit margins above each bar.
+  Source: exact big-integer verification outputs in \texttt{analysis/metrics.json}.}
+  \label{fig:ladder}
+\end{figure}
+
+Packing both rectangular exterior-square lifts \(M_{10} \to M_6\) and \(M_6 \to M_{10}\) into \(\C^d\) requires \(s = 16 - d\) shared coordinates on which all \(15\) Kraus operators restrict to symmetric \(s \times s\) blocks.
+On the fixed base pencil \(M_0\) of \citet{OpenAI2026}, this symmetry system stalls at \(s = 4\) (\(d = 12\)), where \(\fixedObsEqs\) equations in \(\fixedObsVars\) basis variables have Jacobian rank \(\fixedObsRank\) and minimum residual \(\fixedObsRes\).
+Deforming the \(6 \times 4\) pencil \(M\) itself along the \(\iptEqs\)-equation \(\IPT\) variety \(M_i^T M_j = M_j^T M_i\) introduces exterior-power syzygies that drop the combined Jacobian rank below the variable count for every \(s \in \{4, 5, 6\}\).
+Relative Frobenius perturbations of \(\defShiftTwelve\), \(\defShiftEleven\), and \(\defShiftTen\) yield exact solutions preserving all \(\rootsTotal\) real rank-loss roots and producing strictly positive-definite, trace-preserving rational channels at \(d = 12, 11, 10\).
+At \(d = 10\), the pure-middle subspace vanishes (\(\Mmid = \emptyset\)), shrinking the exact normalizer to \(\nbitsTen\) bits and the JSON certificate to \(\sizeMbTen\)\,MB.
+
+Every certificate is verified from raw integers by \(\exactPyCount\) AST-audited pure-stdlib Python scripts with zero floating-point operations, a \(\tamperTotal\)-vector end-to-end tamper suite, and standalone Lean~\leanVersion{} files auditing \(\leanTotalTheorems\) kernel theorems with zero custom axioms.
+Self-contained integer certificates for the \(d = 14\) single-channel square and \(d = 10\) two-channel pair are included alongside negative witness lower bounds across \(\smallPairsTotal\) ordered pairs in dimensions \(5\) through \(9\).
+Global minimality of \(d = 10\) is not claimed, and dimensions \(4 \le d \le 9\) remain open.

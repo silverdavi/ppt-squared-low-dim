@@ -1,0 +1,71 @@
+% main.tex: class, packages, and \input of modular manuscript sections.
+% Build: latexmk -pdf main.tex   (blind build: latexmk -pdf main_anon.tex)
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs,threeparttable}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=linkink]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\definecolor{linkink}{HTML}{3A5A68}
+\graphicspath{{../figures/}}
+\emergencystretch=3em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.70}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\input{macros}
+\input{numbers}
+
+\ifdefined\anon
+  \hypersetup{pdfauthor={}, pdftitle={Exact rational trace-preserving PPT squared counterexamples in dimensions 10 through 13}}
+\else
+  \hypersetup{pdfauthor={David H. Silver}, pdftitle={Exact rational trace-preserving PPT squared counterexamples in dimensions 10 through 13}}
+\fi
+
+\title{Exact rational trace-preserving \(\mathrm{PPT}^2\) counterexamples in dimensions \(10\) through \(13\)}
+\ifdefined\anon
+  \author{}
+\else
+  \author{David H. Silver \\[3pt]
+    {\normalsize Remiza, Poughkeepsie, NY, USA} \\[1pt]
+    {\small \texttt{david@remiza.ai} \,\textperiodcentered\, ORCID 0000-0002-3071-304X}}
+\fi
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_pencil_deformation}
+\input{sections/04_certificates}
+\input{sections/05_verification}
+\input{sections/06_discussion}
+\input{sections/07_declarations}
+
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+
+\end{document}

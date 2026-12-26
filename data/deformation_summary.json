@@ -1,0 +1,66 @@
+{
+  "fixed_pencil_s4_obstruction": {
+    "shared_s": 4,
+    "sym_equations": 90,
+    "variables_UA": 64,
+    "jacobian_rank": 63,
+    "min_residual": 0.0045
+  },
+  "deformed_solutions": [
+    {
+      "dimension": 12,
+      "shared_s": 4,
+      "outer_O": 6,
+      "middle_M": 2,
+      "ipt_equations": 36,
+      "sym_equations": 90,
+      "total_equations": 126,
+      "variables_MUA": 160,
+      "jacobian_rank": 125,
+      "manifold_dim": 35,
+      "rel_norm_shift": 0.004,
+      "real_roots_surviving": 20,
+      "real_roots_total": 20,
+      "drop_root": 7
+    },
+    {
+      "dimension": 11,
+      "shared_s": 5,
+      "outer_O": 5,
+      "middle_M": 1,
+      "ipt_equations": 36,
+      "sym_equations": 150,
+      "total_equations": 186,
+      "variables_MUA": 176,
+      "jacobian_rank": 144,
+      "manifold_dim": 32,
+      "rel_norm_shift": 0.0056,
+      "real_roots_surviving": 20,
+      "real_roots_total": 20,
+      "drop_root": 7
+    },
+    {
+      "dimension": 10,
+      "shared_s": 6,
+      "outer_O": 4,
+      "middle_M": 0,
+      "ipt_equations": 36,
+      "sym_equations": 225,
+      "total_equations": 261,
+      "variables_MUA": 192,
+      "jacobian_rank": 160,
+      "manifold_dim": 32,
+      "rel_norm_shift": 0.0065,
+      "real_roots_surviving": 20,
+      "real_roots_total": 20,
+      "drop_root": 7
+    }
+  ],
+  "d13_reference": {
+    "dimension": 13,
+    "shared_s": 3,
+    "outer_O": 7,
+    "middle_M": 3,
+    "rel_norm_shift": 0.0
+  }
+}

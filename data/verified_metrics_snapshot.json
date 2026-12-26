@@ -1,0 +1,399 @@
+{
+  "schema_version": "1.0.0",
+  "lean_version": "4.36.0",
+  "frame_rows": 19,
+  "frame_cols": 10,
+  "frame_entry_exp": 160,
+  "frame_minors": 92378,
+  "weight_exp": 220,
+  "lean_budget_exp": 102,
+  "lean_bound_bits": 218,
+  "lean_sq_theorems_total": 23,
+  "lean_sq_zero_axiom_theorems": 4,
+  "lean_sq_eval_checks": 12,
+  "lean_lowdim_theorems_total": 24,
+  "lean_lowdim_zero_axiom_theorems": 3,
+  "lean_lowdim_eval_checks": 8,
+  "lean_total_theorems_audited": 47,
+  "lean_total_eval_checks": 20,
+  "exact_python_files_audited": 5,
+  "prior_openai_square_dim": 21,
+  "prior_pullagurla_square_dim": 16,
+  "prior_openai_pair_dim": 10,
+  "proved_max_dim": 3,
+  "open_min_dim": 4,
+  "open_max_dim": 9,
+  "squares": {
+    "10": {
+      "dimension": 10,
+      "file": "square10.json",
+      "sha256": "9c6a9d5e7272d19913ddc0b04dfa150ec46e06f2be9d1ae21d1d08fe720520ef",
+      "file_bytes": 1149908,
+      "file_mb": 1.1,
+      "matrix_order": 100,
+      "packed_order": 55,
+      "entries_checked": 10000,
+      "N_bits": 1601,
+      "min_H_margin": 1,
+      "B_symmetric": false,
+      "unital_Tr1": false,
+      "cholesky_shift_bits": 2400,
+      "cholesky_min_diag_L_bits": 1355,
+      "cholesky_min_slack_bits": 2400,
+      "cholesky_max_offdiag_bits": 2004,
+      "schur_D_min_pivot_bits": 309,
+      "schur_D_min_pivot_index": 39,
+      "schur_A_min_pivot_bits": 309,
+      "frame_minors": 92378,
+      "frame_bareiss_checks": 201,
+      "frame_cramer_checks": 20,
+      "frame_cramer_max_w_ceil": 2526385,
+      "frame_min_det_bits": 1571,
+      "det_shift_exp": 30,
+      "two_side_weight_tight_bits": 208,
+      "lean_weight_bound_bits": 218,
+      "weight_exp": 220,
+      "P_bits": 5436,
+      "Q_bits": 5709,
+      "ratio_floor_bits": 273,
+      "margin_bits": 53,
+      "tr_WK_abs_bits": 5709,
+      "complex_Zi_checks": 50,
+      "elapsed_ms": 7081
+    },
+    "11": {
+      "dimension": 11,
+      "file": "square11.json",
+      "sha256": "9ece64ecfa5d6548d7a752cdb762e0630407d3a7df821b08fb2976e4d5220b3f",
+      "file_bytes": 2524609,
+      "file_mb": 2.4,
+      "matrix_order": 121,
+      "packed_order": 66,
+      "entries_checked": 14641,
+      "N_bits": 2301,
+      "min_H_margin": 1,
+      "B_symmetric": false,
+      "unital_Tr1": false,
+      "cholesky_shift_bits": 3100,
+      "cholesky_min_diag_L_bits": 1703,
+      "cholesky_min_slack_bits": 3100,
+      "cholesky_max_offdiag_bits": 2539,
+      "schur_D_min_pivot_bits": 305,
+      "schur_D_min_pivot_index": 119,
+      "schur_A_min_pivot_bits": 305,
+      "frame_minors": 92378,
+      "frame_bareiss_checks": 201,
+      "frame_cramer_checks": 20,
+      "frame_cramer_max_w_ceil": 977,
+      "frame_min_det_bits": 1571,
+      "det_shift_exp": 30,
+      "two_side_weight_tight_bits": 208,
+      "lean_weight_bound_bits": 218,
+      "weight_exp": 220,
+      "P_bits": 6332,
+      "Q_bits": 6608,
+      "ratio_floor_bits": 277,
+      "margin_bits": 57,
+      "tr_WK_abs_bits": 6608,
+      "complex_Zi_checks": 50,
+      "elapsed_ms": 17402
+    },
+    "12": {
+      "dimension": 12,
+      "file": "square12.json",
+      "sha256": "436a22a0a8c82470890813dd3d5edd8f6dbc195a49c4b7817746b944e54a9cfd",
+      "file_bytes": 3681545,
+      "file_mb": 3.5,
+      "matrix_order": 144,
+      "packed_order": 78,
+      "entries_checked": 20736,
+      "N_bits": 2301,
+      "min_H_margin": 1,
+      "B_symmetric": false,
+      "unital_Tr1": false,
+      "cholesky_shift_bits": 3100,
+      "cholesky_min_diag_L_bits": 1716,
+      "cholesky_min_slack_bits": 3100,
+      "cholesky_max_offdiag_bits": 2541,
+      "schur_D_min_pivot_bits": 331,
+      "schur_D_min_pivot_index": 129,
+      "schur_A_min_pivot_bits": 331,
+      "frame_minors": 92378,
+      "frame_bareiss_checks": 201,
+      "frame_cramer_checks": 20,
+      "frame_cramer_max_w_ceil": 16259713,
+      "frame_min_det_bits": 1569,
+      "det_shift_exp": 32,
+      "two_side_weight_tight_bits": 216,
+      "lean_weight_bound_bits": 218,
+      "weight_exp": 220,
+      "P_bits": 6333,
+      "Q_bits": 6612,
+      "ratio_floor_bits": 279,
+      "margin_bits": 59,
+      "tr_WK_abs_bits": 6612,
+      "complex_Zi_checks": 50,
+      "elapsed_ms": 28126
+    },
+    "13": {
+      "dimension": 13,
+      "file": "square13.json",
+      "sha256": "8efd098a2d303fb9fa743202425498f926ac054ac8875b5bee6956899a0ff6b0",
+      "file_bytes": 2106674,
+      "file_mb": 2.0,
+      "matrix_order": 169,
+      "packed_order": 91,
+      "entries_checked": 28561,
+      "N_bits": 1421,
+      "min_H_margin": 1,
+      "B_symmetric": false,
+      "unital_Tr1": false,
+      "cholesky_shift_bits": 2220,
+      "cholesky_min_diag_L_bits": 1293,
+      "cholesky_min_slack_bits": 2220,
+      "cholesky_max_offdiag_bits": 1825,
+      "schur_D_min_pivot_bits": 366,
+      "schur_D_min_pivot_index": 164,
+      "schur_A_min_pivot_bits": 366,
+      "frame_minors": 92378,
+      "frame_bareiss_checks": 201,
+      "frame_cramer_checks": 20,
+      "frame_cramer_max_w_ceil": 7677,
+      "frame_min_det_bits": 1570,
+      "det_shift_exp": 32,
+      "two_side_weight_tight_bits": 216,
+      "lean_weight_bound_bits": 218,
+      "weight_exp": 220,
+      "P_bits": 5672,
+      "Q_bits": 5981,
+      "ratio_floor_bits": 309,
+      "margin_bits": 89,
+      "tr_WK_abs_bits": 5981,
+      "complex_Zi_checks": 50,
+      "elapsed_ms": 14276
+    }
+  },
+  "pair10": {
+    "dimension": 10,
+    "file": "pair10_and_square14.json",
+    "sha256": "693d577a7b31741c630b4e712397dee0691b4c27d5160b55c776a04bef8ea50d",
+    "N1_bits": 1681,
+    "N2_bits": 1681,
+    "min_H1_margin": 1,
+    "min_H2_margin": 1,
+    "P_bits": 5395,
+    "Q_bits": 5704,
+    "ratio_floor_bits": 309,
+    "margin_bits": 89
+  },
+  "square14": {
+    "dimension": 14,
+    "file": "pair10_and_square14.json",
+    "sha256": "693d577a7b31741c630b4e712397dee0691b4c27d5160b55c776a04bef8ea50d",
+    "N_bits": 6401,
+    "min_H_margin": 1,
+    "P_bits": 19586,
+    "Q_bits": 19832,
+    "ratio_floor_bits": 246,
+    "margin_bits": 26
+  },
+  "deformation": {
+    "fixed_pencil_s4_obstruction": {
+      "shared_s": 4,
+      "sym_equations": 90,
+      "variables_UA": 64,
+      "jacobian_rank": 63,
+      "min_residual": 0.0045
+    },
+    "deformed_solutions": [
+      {
+        "dimension": 12,
+        "shared_s": 4,
+        "outer_O": 6,
+        "middle_M": 2,
+        "ipt_equations": 36,
+        "sym_equations": 90,
+        "total_equations": 126,
+        "variables_MUA": 160,
+        "jacobian_rank": 125,
+        "manifold_dim": 35,
+        "rel_norm_shift": 0.004,
+        "real_roots_surviving": 20,
+        "real_roots_total": 20,
+        "drop_root": 7
+      },
+      {
+        "dimension": 11,
+        "shared_s": 5,
+        "outer_O": 5,
+        "middle_M": 1,
+        "ipt_equations": 36,
+        "sym_equations": 150,
+        "total_equations": 186,
+        "variables_MUA": 176,
+        "jacobian_rank": 144,
+        "manifold_dim": 32,
+        "rel_norm_shift": 0.0056,
+        "real_roots_surviving": 20,
+        "real_roots_total": 20,
+        "drop_root": 7
+      },
+      {
+        "dimension": 10,
+        "shared_s": 6,
+        "outer_O": 4,
+        "middle_M": 0,
+        "ipt_equations": 36,
+        "sym_equations": 225,
+        "total_equations": 261,
+        "variables_MUA": 192,
+        "jacobian_rank": 160,
+        "manifold_dim": 32,
+        "rel_norm_shift": 0.0065,
+        "real_roots_surviving": 20,
+        "real_roots_total": 20,
+        "drop_root": 7
+      }
+    ],
+    "d13_reference": {
+      "dimension": 13,
+      "shared_s": 3,
+      "outer_O": 7,
+      "middle_M": 3,
+      "rel_norm_shift": 0.0
+    }
+  },
+  "small_dimensions": {
+    "dimensions": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "total_ordered_pairs": 1048,
+    "rows": [
+      {
+        "d": 5,
+        "maps": 12,
+        "ordered": 144,
+        "bh_min": "194/605"
+      },
+      {
+        "d": 6,
+        "maps": 14,
+        "ordered": 196,
+        "bh_min": "475/1568"
+      },
+      {
+        "d": 7,
+        "maps": 14,
+        "ordered": 196,
+        "bh_min": "274/847"
+      },
+      {
+        "d": 8,
+        "maps": 16,
+        "ordered": 256,
+        "bh_min": "157/484"
+      },
+      {
+        "d": 9,
+        "maps": 16,
+        "ordered": 256,
+        "bh_min": "118/363"
+      }
+    ]
+  },
+  "tamper": {
+    "target_file": "square10.json",
+    "total_vectors": 14,
+    "rejected_vectors": 14,
+    "vectors": [
+      {
+        "name": "T01_duplicate_frame_row",
+        "category": "frame_minor",
+        "rejected": true,
+        "reason": "Zero 10x10 frame minor found"
+      },
+      {
+        "name": "T02_frame_row0_scaled_2x_exceeds_R",
+        "category": "frame_entry_bound",
+        "rejected": true,
+        "reason": "Frame entry exceeds R=2^160: bitlen=162"
+      },
+      {
+        "name": "T03_det_shift_exp_too_tight",
+        "category": "frame_minor_margin",
+        "rejected": true,
+        "reason": "min_abs_det bitlen=1571 failed 2^-28 * R^10"
+      },
+      {
+        "name": "T04_weight_exp_below_block_pos_bound",
+        "category": "witness_weight",
+        "rejected": true,
+        "reason": "Lean factor^2 exceeds 2^weight_exp"
+      },
+      {
+        "name": "T05_shift_N_down_breaks_TP",
+        "category": "trace_preservation",
+        "rejected": true,
+        "reason": "TP violated at (0,0)"
+      },
+      {
+        "name": "T06_diag_plus1_breaks_TP_only",
+        "category": "trace_preservation",
+        "rejected": true,
+        "reason": "TP violated at (0,0)"
+      },
+      {
+        "name": "T07_offdiag_d_block_breaks_IPT",
+        "category": "partial_transpose",
+        "rejected": true,
+        "reason": "Not T_A invariant at (0,1,1,2)"
+      },
+      {
+        "name": "T08a_negative_pivot_schur",
+        "category": "spd_schur",
+        "rejected": true,
+        "reason": "bad_A_neg: non-positive Schur pivot at 0: -1"
+      },
+      {
+        "name": "T08b_negative_pivot_cholesky",
+        "category": "spd_cholesky",
+        "rejected": true,
+        "reason": "bad_A_neg: Cholesky-slack failed at row 0"
+      },
+      {
+        "name": "T09a_interior_pos_diag_non_SPD_schur",
+        "category": "spd_schur",
+        "rejected": true,
+        "reason": "bad_D_int: non-positive Schur pivot at 50: -1487244696024048535191135081188884025531653419060240358343163480439972248..."
+      },
+      {
+        "name": "T09b_interior_pos_diag_non_SPD_cholesky",
+        "category": "spd_cholesky",
+        "rejected": true,
+        "reason": "bad_D_int: Cholesky-slack failed at row 50"
+      },
+      {
+        "name": "T10_flip_frame00_sign_breaks_witness",
+        "category": "witness_sign_e2e",
+        "rejected": true,
+        "reason": "tamper_flip_frame00: witness NOT negative (2^220 P >= Q)"
+      },
+      {
+        "name": "T11_zero_input_filter_end_to_end",
+        "category": "outer_filter_e2e",
+        "rejected": true,
+        "reason": "tamper_zero_X: outer filter X or Y has rank < 10"
+      },
+      {
+        "name": "T12_depolarizing_noise_on_B_end_to_end",
+        "category": "witness_sign_e2e",
+        "rejected": true,
+        "reason": "tamper_depolarizing_B: witness NOT negative (2^220 P >= Q)"
+      }
+    ]
+  }
+}

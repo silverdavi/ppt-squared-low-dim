@@ -1,0 +1,89 @@
+\section{Exact certificates and block-positivity proof}
+\label{sec:certificates}
+
+Each single-channel certificate \texttt{data/square\(d\).json} (\(d \in \{10, 11, 12, 13\}\)) stores an integer matrix \(B\) of size \(\binom{d+1}{2} \times \binom{d+1}{2}\) indexed lexicographically by sorted pairs \([ij]\) (\(0 \le i \le j < d\)), full-rank integer outer filter matrices \(X \in \Z^{d \times 10}\) and \(Y \in \Z^{10 \times d}\), a \(\frameRows \times 10\) integer matrix \texttt{frame} with rows \(r_0, \dots, r_{18}\), and integer exponents \(s_{\det}\) (\texttt{det\_shift\_exp}) and \(\weightExp\) (\texttt{weight\_exp}).
+Expanding \(B\) to the \(d^2 \times d^2\) integer matrix \(A_{ia,jb} = B_{[ij],[ab]}\) yields a symmetric matrix fixed by both partial transposes.
+Define
+\begin{equation}
+  T_{ij} = \sum_{a=0}^{d-1} A_{ia,ja}, \qquad
+  N = 1 + \max_{0 \le i < d} \sum_{j=0}^{d-1} |T_{ij}|, \qquad
+  H = N I_d - T, \qquad
+  D = A + H \otimes e_0 e_0^T.
+  \label{eq:tpcomp}
+\end{equation}
+The rational linear map is \(\Phi_d(E_{ij})_{ab} = D_{ia,jb} / N\).
+By construction, \(H\) is real symmetric with each diagonal exceeding its off-diagonal row sum by at least \(1\), so \(H \succ 0\) by Gershgorin's theorem.
+Because \(H \otimes e_0 e_0^T\) is fixed under both partial transposes and has output partial trace \(H\), the matrix \(D\) satisfies exact \(\IPT\) on all \(d^4\) entries and exact trace preservation \(\Tr_2(D) = N I_d\).
+In all four dimensions \(d = 10, 11, 12, 13\), the packed matrix \(B\) is non-symmetric and \(\Tr_1(D) \neq N I_d\), so every \(\Phi_d\) is strictly non-unital.
+
+\begin{theorem}[Exact rational \(\PPTsq\) single-channel counterexamples]
+\label{thm:main}
+For each \(d \in \{10, 11, 12, 13\}\), the rational channel \(\Phi_d : M_d(\C) \to M_d(\C)\) defined by \texttt{data/square\(d\).json} via \eqref{eq:tpcomp} is completely positive, strictly positive definite in Choi form (\(D_d \succ 0\) on \(\C^{d^2}\)), invariant under both partial transposes (\(D_d = D_d^T = D_d^{T_A} = D_d^{T_B}\)), and exactly trace-preserving (\(\Tr_2(D_d) = N_d I_d\)).
+Its square \(\Phi_d \circ \Phi_d\) has entangled Choi matrix over \(\C^d \otimes \C^d\) and is not entanglement-breaking.
+\end{theorem}
+
+\begin{proof}[Proof outline and exact certification]
+Because \(D_d = D_d^{T_B}\), proving \(D_d \succ 0\) on \(\C^{d^2}\) establishes both complete positivity and \(\PPT\).
+Two independent exact integer algorithms certify \(D_d \succ 0\) directly on the full \(d^2 \times d^2\) matrix \(D_d\):
+\begin{enumerate}
+  \item \emph{Exact integer Cholesky-slack.}
+  For shift \(S = 2^{k}\) (\(k \in \{\cholShiftTen, \cholShiftEleven, \cholShiftTwelve, \cholShiftThirteen\}\)), integer square roots build a lower-triangular integer matrix \(L\) with strictly positive diagonal such that \(R = S D_d - L L^T\) is symmetric and strictly diagonally dominant, with minimum row slack of \(k\) bits (\cref{tab:certificates}).
+  Hence \(S D_d = L L^T + R \succ 0\) over \(\C^{d^2}\).
+  \item \emph{Exact conservative integer Schur elimination.}
+  Eliminating pivot \(p > 0\) with column \(u\) and trailing \(m \times m\) block \(C\) replaces \(C\) by \(C - \lfloor u u^T / p \rfloor - m I_m\).
+  Because \(m I_m - (u u^T / p - \lfloor u u^T / p \rfloor)\) is symmetric with diagonal \(m\) and off-diagonal entries in \((-1, 0]\), it is strictly diagonally dominant and positive definite, so the true Schur complement dominates the integer update in the Loewner order.
+  All \(d^2\) pivots remain strictly positive on both \(D_d\) and \(A_d\), with minimum pivot bit lengths \(\schurMinTen\), \(\schurMinEleven\), \(\schurMinTwelve\), and \(\schurMinThirteen\) (\cref{tab:certificates} and \cref{fig:deform}b).
+\end{enumerate}
+
+To prove that \(K_d = N_d^2 J(\Phi_d^2)\) is entangled over \(\C^d \otimes \C^d\), we construct an integer witness whose positivity on all complex product vectors follows from checking only \(\frameRows\) real vectors.
+Set \(R = 2^{\frameEntryExp}\), \(r_* = R e_0 \in \Z^{10}\), and \(p(r) = (X r) \otimes (Y^T r) \in \Z^{d^2}\), and form the real symmetric integer matrix
+\begin{equation}
+  W_d = 2^{\weightExp} \sum_{k=0}^{18} p(r_k) p(r_k)^T - p(r_*) p(r_*)^T.
+  \label{eq:witness}
+\end{equation}
+Exact verification confirms \(|(r_k)_c| \le R\) for every entry of \texttt{frame} and evaluates all \(\binom{\frameRows}{10} = \frameMinors\) minors \(M_S\) by cofactor expansion from column \(9\) down to column \(0\), cross-checked on \(\bareissChecks\) subsets (including the minimum) by fraction-free Bareiss elimination and \(\cramerChecks\) exact integer Cramer solves.
+Every \(10\)-subset \(S \subset \{0, \dots, 18\}\) satisfies \(|\det(M_S)| \ge 2^{-s_{\det}} R^{10}\), with \(s_{\det} = \detShiftTen\) for \(d = 10, 11\) (minimum minor \(\minDetBitsTen\) bits) and \(s_{\det} = \detShiftTwelve\) for \(d = 12, 13\) (\(\minDetBitsTwelve\) and \(\minDetBitsThirteen\) bits).
+
+Because no \(10 \times 10\) minor is small, every \(10\)-subset \(S\) spans \(\R^{10}\) with uniformly bounded real Cramer weights \(w^{(S)} = (M_S^T)^{-1} r_* \in \R^{10}\).
+Each cofactor is bounded by \(9!\,R^9\), so \(r_* = \sum_{k \in S} w_k^{(S)} r_k\) satisfies
+\begin{equation}
+  |w_k^{(S)}| \le \frac{9!\,R^{10}}{2^{-s_{\det}} R^{10}} = 9!\, 2^{s_{\det}} \le 9!\, 2^{\detShiftTwelve} < 2^{51}, \qquad \bigl(w_k^{(S)}\bigr)^2 \le 2^{\leanBudgetExp}.
+  \label{eq:cramer}
+\end{equation}
+Now let \(u, v \in \C^d\) be arbitrary complex vectors and set \(z_1 = X^T \bar{u} \in \C^{10}\) and \(z_2 = Y \bar{v} \in \C^{10}\).
+Because \(X, Y, r_k\) are real, \((u \otimes v)^* (p(r_k) p(r_k)^T) (u \otimes v) = |r_k^T z_1|^2 |r_k^T z_2|^2\).
+Writing any \(z \in \C^{10}\) as \(z = x + i y\) with \(x, y \in \R^{10}\) and applying real ten-term Cauchy-Schwarz separately to \(x\) and \(y\) with the same real weights \(w_k^{(S)}\) adds the two parts with no complex factor-of-\(2\) loss:
+\begin{equation}
+  |r_*^T z|^2 = (r_*^T x)^2 + (r_*^T y)^2
+  \le 10 \sum_{k \in S} \bigl(w_k^{(S)}\bigr)^2 \bigl((r_k^T x)^2 + (r_k^T y)^2\bigr)
+  \le 100 \cdot 2^{\leanBudgetExp} \max_{k \in S} |r_k^T z|^2.
+  \label{eq:complexcs}
+\end{equation}
+Set \(C = 100 \cdot 2^{\leanBudgetExp}\) and define the good index set \(G_1 = \{k \in \{0,\dots,18\} : |r_*^T z_1|^2 \le C |r_k^T z_1|^2\}\) for \(z_1\).
+At most \(9\) frame rows can lie outside \(G_1\), because \(10\) failing rows would form a \(10\)-subset contradicting \eqref{eq:complexcs}.
+Hence \(|G_1| \ge 10\) by the pigeonhole principle.
+Applying \eqref{eq:complexcs} to \(z_2\) on any \(10\)-subset of \(G_1\) selects a single shared index \(k^* \in G_1\) that bounds both \(z_1\) and \(z_2\) simultaneously:
+\begin{equation}
+  |r_*^T z_1|^2 |r_*^T z_2|^2 \le C^2 |r_{k^*}^T z_1|^2 |r_{k^*}^T z_2|^2 \le 2^{\weightExp} \sum_{k=0}^{18} |r_k^T z_1|^2 |r_k^T z_2|^2,
+  \label{eq:pigeonhole}
+\end{equation}
+because \(C^2 = 10{,}000 \cdot 2^{204} < 2^{\leanBoundBits} < 2^{\weightExp}\) (the tighter two-side Leibniz bound is \(\tightBoundBitsTen\) bits for \(s_{\det} = \detShiftTen\) and \(\tightBoundBitsTwelve\) bits for \(s_{\det} = \detShiftTwelve\)).
+Thus \((u \otimes v)^* W_d (u \otimes v) \ge 0\) for all \(u, v \in \C^d\).
+
+Finally, forming the exact composed matrix \(K_d\) via \eqref{eq:compose}, verifying \(K_d = K_d^T = K_d^{T_B}\), \(\Tr_2(K_d) = N_d^2 I_d\), and direct operator agreement \(\Phi_d(\Phi_d(Z)) = K_d(Z)\), and evaluating the explicit \(d^2 \times d^2\) trace yields
+\begin{equation}
+  \Tr(W_d K_d) = 2^{\weightExp} P_d - Q_d < 0,
+  \label{eq:negtrace}
+\end{equation}
+where \(P_d = \sum_{k=0}^{18} p(r_k)^T K_d p(r_k)\) and \(Q_d = p(r_*)^T K_d p(r_*)\).
+Every dimension clears the \(\weightExp\)-bit threshold by at least \(+\marginBitsTen\) bits (\(+\marginBitsTen\) at \(d = 10\), \(+\marginBitsEleven\) at \(d = 11\), \(+\marginBitsTwelve\) at \(d = 12\), and \(+\marginBitsThirteen\) at \(d = 13\); \cref{tab:certificates}).
+By \citet{HorodeckiShorRuskai2003}, \(\Phi_d^2\) is not entanglement-breaking.
+\end{proof}
+
+\input{tables/tab_certificates}
+
+At \(d = 10\), eliminating \(\Mmid\) creates no degeneracy.
+Both \(X \in \Z^{10 \times 10}\) and \(Y \in \Z^{10 \times 10}\) have exact nonzero Bareiss determinants (full rank \(10\)), all \(\orderTen\) Schur pivots of \(D_{10}\) remain strictly positive with minimum \(\schurMinTen\) bits (full Kraus rank \(\orderTen\)), and exact \(\IPT\) and \(\mathrm{TP}\) are verified across all \(\entriesTen\) entries.
+
+For completeness, \texttt{data/pair10\_and\_square14.json} packages all four \(6 \times 4\) base pencil matrices alongside the integer Kraus filters for an exact rational \(d = 10\) two-channel trace-preserving pair (\(N_1, N_2\) of \(\pairTenNBits\) bits, \(P\) of \(\pairTenPBits\) bits, \(Q\) of \(\pairTenQBits\) bits, ratio floor \(\pairTenRatioBits\) bits, margin \(+\pairTenMarginBits\) bits) and an exact rational \(d = 14\) single-channel square (\(N\) of \(\sqFourteenNBits\) bits, \(P\) of \(\sqFourteenPBits\) bits, \(Q\) of \(\sqFourteenQBits\) bits, ratio floor \(\sqFourteenRatioBits\) bits, margin \(+\sqFourteenMarginBits\) bits).
+Exact rational evaluations of the Breuer-Hall witness and restricted frame witness across \(\smallPairsTotal\) ordered pairs of structured trace-preserving \(\PPT\) maps in dimensions \(5\) through \(9\) (\texttt{data/small\_bounds.json}) yielded strictly positive lower bounds in every case (Breuer-Hall minima \(\bhMinFive\), \(\bhMinSix\), \(\bhMinSeven\), \(\bhMinEight\), and \(\bhMinNine\) for \(d = 5, 6, 7, 8, 9\), and restricted frame minimum at least \(1\)); those finite checks do not prove separability.

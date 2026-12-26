@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, data, or formal verification bundle, please cite it as below."
+type: software
+title: "Exact rational trace-preserving PPT^2 counterexamples in dimensions 10 through 13"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: "MIT"
+authors:
+  - family-names: "Silver"
+    given-names: "David H."
+    orcid: "https://orcid.org/0000-0002-3071-304X"
+    affiliation: "Remiza, Poughkeepsie, NY, USA"
+    email: "david@remiza.ai"
+keywords:
+  - quantum information theory
+  - PPT squared conjecture
+  - positive partial transpose
+  - entanglement-breaking channels
+  - entanglement witnesses
+  - Lean 4
+abstract: >-
+  Self-contained integer certificates, pure-stdlib zero-float Python verifiers,
+  a 14-vector end-to-end tamper suite, standalone Lean 4.36.0 certificates, and
+  modular LaTeX manuscript source proving the existence of exact rational,
+  strictly positive-definite, trace-preserving single-channel PPT^2
+  counterexamples in local dimensions 10, 11, 12, and 13, alongside a
+  dimension 14 square and a dimension 10 two-channel pair.

@@ -1,0 +1,19 @@
+\ifdefined\anon
+\section*{Data and code availability}
+The integer certificates, zero-float verification scripts, and standalone Lean~\leanVersion{} proof files are withheld during double-anonymous review and supplied to the editors through the submission system.
+\else
+\section*{Funding}
+The author received no funding for this work.
+
+\section*{Competing interests}
+The author declares no competing interests.
+
+\section*{Data and code availability}
+All self-contained integer certificates, pure-stdlib zero-float verification scripts, end-to-end tamper tests, standalone Lean~\leanVersion{} files, and manuscript sources are released under the MIT license in the accompanying public repository (\texttt{ppt-squared-low-dim}) and prepared for permanent Zenodo archiving.
+Running \texttt{./run\_all.sh} replays the AST audit, exact verification of all certificates, the \(\tamperTotal\)-vector tamper suite, Lean~\leanVersion{} checking, SHA-256 verification, and figure and manuscript generation.
+
+\section*{AI assistance disclosure}
+Automated AI coding and mathematical search assistants were used during numerical exploration of the pencil deformation, script scaffolding, and drafting of the verification and Lean~\leanVersion{} files.
+No mathematical claim relies on any unverified AI output.
+Every channel, positive-definiteness proof, block-positivity bound, and witness sign inequality is independently checked by AST-audited zero-float big-integer arithmetic and standalone Lean~\leanVersion{} kernel proofs.
+\fi

@@ -1,0 +1,79 @@
+% One-page persuasion cover letter embedding figures/fig1_dimension_ladder.pdf.
+% Compile from the repository root: latexmk -pdf cover_letter.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{XCharter}
+\usepackage[top=0.75in,bottom=0.65in,left=0.95in,right=0.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[xcharter,vvarbb]{newtxmath}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{241E18}
+\definecolor{rule}{HTML}{B9AC97}
+\color{ink}
+\setlength{\parskip}{0.30em}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\linespread{1.03}
+\input{paper_source/numbers}
+
+\begin{document}
+
+% letterhead
+{\raggedright
+ {\large\textbf{David H. Silver}}\\[1pt]
+ {\small Remiza \,\textperiodcentered\, Poughkeepsie, NY, USA}\\[1pt]
+ {\small \texttt{david@remiza.ai} \,\textperiodcentered\, ORCID 0000-0002-3071-304X}\par}
+\vspace{2pt}
+{\color{rule}\hrule height 0.6pt}
+\vspace{5pt}
+
+{\raggedleft \today\par}
+
+\smallskip
+Dear Editors,
+
+I submit for consideration in \textit{Quantum} the research article
+\textbf{``Exact rational trace-preserving \(\mathrm{PPT}^2\) counterexamples in dimensions \(10\) through \(13\).''}
+
+Christandl's \(\mathrm{PPT}^2\) conjecture asks whether the composition of two positive-partial-transpose (\(\mathrm{PPT}\)) quantum channels is always entanglement-breaking.
+Following the September 2026 refutation by a two-channel pair in dimension \(10\) and a single-channel trace-preserving square in dimension \(\priorOpenAISqDim\) (and a conditional dimension \(\priorPullagurlaSqDim\) square in November 2026), how low can an unconditional single-channel trace-preserving \(\mathrm{PPT}^2\) square descend?
+
+\begin{wrapfigure}{r}{0.52\textwidth}
+  \vspace{-0.5em}
+  \centering
+  \includegraphics[width=0.52\textwidth]{figures/fig1_dimension_ladder.pdf}
+  \vspace{-1.3em}
+  \footnotesize\itshape
+  \par Single-channel trace-preserving \(\mathrm{PPT}^2\) squares reach \(d = 10\) with witness bit margins of \(+\marginBitsTen\) to \(+\marginBitsThirteen\) bits above the \(\weightExp\)-bit threshold.
+  \vspace{-0.7em}
+\end{wrapfigure}
+
+We construct explicit rational, strictly positive-definite, trace-preserving, non-unital \(\mathrm{PPT}\) channels \(\Phi_d : M_d(\mathbb{C}) \to M_d(\mathbb{C})\) for \(d = 10, 11, 12, 13\) whose squares \(\Phi_d \circ \Phi_d\) are not entanglement-breaking.
+At \(d = 10\), a single squared trace-preserving channel matches the local dimension of the known two-channel pair and reaches the geometric floor of the \(M_{10} \to M_6 \to M_{10}\) exterior-square architecture.
+
+\textbf{Mechanism.}
+Deforming the \(6 \times 4\) matrix pencil along the \(\iptEqs\)-equation partial-transpose variety yields exterior-power syzygies that drop the Jacobian rank below the variable count across shared overlaps \(s = 4, 5, 6\) (\(\defRankTwelve/\defVarsTwelve\), \(\defRankEleven/\defVarsEleven\), \(\defRankTen/\defVarsTen\)), eliminating the pure-middle subspace at \(d = 10\).
+\textbf{Exact certificates.}
+Each dimension is packaged as a self-contained integer JSON certificate checked by \(\exactPyCount\) AST-audited pure-stdlib Python scripts with zero floating-point arithmetic, certifying all \(\frameMinors\) frame minors, exact partial-transpose invariance, exact trace preservation, dual strict positive-definiteness proofs (integer Cholesky-slack and conservative Schur elimination), explicit witness negativity \(\operatorname{Tr}(W_d K_d) < 0\), and \(\tamperTotal/\tamperTotal\) end-to-end tamper rejections.
+\textbf{Formal verification.}
+Standalone Lean~\leanVersion{} files kernel-prove the ordered-field witness inequality, cone exclusion, and integer sign bounds across \(\leanTotalTheorems\) audited theorems using only standard axioms, paired with \(\leanTotalEvals\) evaluator replays and bit-exact JSON synchronization.
+
+\textit{Quantum} publishes both mathematical quantum information theory and reproducible computational proofs, fitting the mix of exact rational constructions and Lean~\leanVersion{} certificates presented here.
+
+The manuscript is original, is not under consideration elsewhere, and has no related manuscript under review.
+I am the sole and corresponding author.
+The author received no funding for this work.
+The author declares no competing interests.
+
+\vspace{0.1em}
+Sincerely,
+
+\vspace{0.4em}
+{\textbf{David H. Silver}}\\[1pt]
+{\small Remiza, Poughkeepsie, NY, USA \,\textperiodcentered\, \texttt{david@remiza.ai}}
+
+\end{document}

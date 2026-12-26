@@ -1,0 +1,5 @@
+# Exact verification scripts (verify_square_exact.py, verify_pair10_square14_exact.py,
+# tamper_test.py, ast_audit.py, verify_lean_sync.py) use only the Python standard library.
+# Third-party packages below are used exclusively to render vector figures.
+matplotlib==3.11.2
+numpy==2.5.5

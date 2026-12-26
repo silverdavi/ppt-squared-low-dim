@@ -1,0 +1,12 @@
+\section{Discussion and open problems}
+\label{sec:discussion}
+
+Deforming the \(6 \times 4\) matrix pencil along the \(\iptEqs\)-equation \(\IPT\) variety removes the fixed-pencil obstruction that blocked single-channel trace-preserving \(\PPTsq\) counterexamples below dimension \(13\).
+At \(d = 10\), the pure-middle subspace \(\Mmid\) disappears entirely, so the ambient space \(\C^{10}\) coincides with the outer domain of the \(M_{10} \to M_6 \to M_{10}\) exterior-square factorization.
+Lowering the single-channel trace-preserving \(\PPTsq\) upper bound from \(\priorOpenAISqDim\) to \(10\) closes the gap between single-channel squares and two-channel pairs inside this exterior-square family.
+
+First, \(d = 10\) is an upper bound on the minimal counterexample dimension, not a proof of global minimality.
+Because any realization of the \(M_{10} \to M_6 \to M_{10}\) exterior-square construction requires an ambient space of dimension at least \(10\), reaching dimensions \(4 \le d \le 9\) requires a different algebraic or operator-theoretic construction for either a single squared channel or a two-channel pair.
+Second, all four single-channel channels in dimensions \(10\) through \(13\) are strictly non-unital (\(\Tr_1(D_d) \neq N_d I_d\)); determining the minimal dimension for a unital (doubly stochastic) \(\PPT\) channel with an entangled square remains open.
+Third, the witness ratio \(\lfloor Q_d / P_d \rfloor\) is scale-dependent and certifies strict entanglement without estimating the trace-norm distance of \(J(\Phi_d^2)\) from the separable set.
+Fourth, replacing the \(\leanTotalEvals\) Lean \texttt{\#eval} checks and classical mathematical bridges with a fully kernel-checked formalization of Choi matrices, Cramer's rule, and Schur-complement positivity inside Lean~\leanVersion{} remains open engineering work.

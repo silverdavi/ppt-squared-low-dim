@@ -1,0 +1,35 @@
+\section{Conventions and channel definitions}
+\label{sec:background}
+
+Write \(E_{ij} \in M_d(\C)\) for the standard matrix units with zero-based indices \(0 \le i, j < d\).
+We use the unnormalized Choi isomorphism \citep{Choi1975} with the input index first:
+\begin{equation}
+  J(\Phi)_{ia,jb} = \Phi(E_{ij})_{ab}, \qquad 0 \le i, a, j, b < d.
+  \label{eq:choi}
+\end{equation}
+A linear map \(\Phi : M_d(\C) \to M_d(\C)\) is completely positive (\(\mathrm{CP}\)) if and only if \(J(\Phi) \succeq 0\) on \(\C^{d^2}\), trace-preserving (\(\mathrm{TP}\)) if and only if \(\Tr_2(J(\Phi))_{ij} = \sum_{a=0}^{d-1} J(\Phi)_{ia,ja} = \delta_{ij}\), and unital if and only if \(\Tr_1(J(\Phi))_{ab} = \sum_{i=0}^{d-1} J(\Phi)_{ia,ib} = \delta_{ab}\).
+The partial transposes \(J(\Phi)^{T_A}\) and \(J(\Phi)^{T_B}\) swap \((i, j)\) and \((a, b)\), respectively.
+A channel is \(\PPT\) when both \(J(\Phi) \succeq 0\) and \(J(\Phi)^{T_B} \succeq 0\).
+Every channel constructed here satisfies the stronger exact invariance under partial transpose (\(\IPT\)) condition
+\begin{equation}
+  J(\Phi) = J(\Phi)^T = J(\Phi)^{T_A} = J(\Phi)^{T_B} \succ 0,
+  \label{eq:ipt}
+\end{equation}
+so strict complete positivity directly implies strict \(\PPT\).
+
+For two linear maps \(\Phi_1, \Phi_2 : M_d(\C) \to M_d(\C)\), substituting into \eqref{eq:choi} gives the composed Choi matrix
+\begin{equation}
+  J(\Phi_2 \circ \Phi_1)_{ia,jb} = \sum_{k=0}^{d-1} \sum_{\ell=0}^{d-1} J(\Phi_1)_{ik,j\ell}\, J(\Phi_2)_{ka,\ell b}.
+  \label{eq:compose}
+\end{equation}
+In terms of the \(d^2 \times d^2\) transfer matrix \((M_\Phi)_{ij,ab} = J(\Phi)_{ia,jb}\), channel composition is matrix multiplication \(M_{\Phi_2 \circ \Phi_1} = M_{\Phi_1} M_{\Phi_2}\).
+Because all four single-channel certificates in dimensions \(10\) through \(13\) are non-unital and non-self-adjoint (\(\Phi_d \neq \Phi_d^*\)), the index order in \eqref{eq:choi} and \eqref{eq:compose} is verified in exact \(\Z[i]^3\) arithmetic on a non-symmetric, non-\(\IPT\), non-commuting test pair at \(d = 3\) before auditing any certificate.
+
+By \citet{HorodeckiShorRuskai2003}, \(\Phi^2\) is entanglement-breaking if and only if \(J(\Phi^2)\) is separable across \(\C^d \otimes \C^d\), meaning \(J(\Phi^2) = \sum_\alpha (u_\alpha \otimes v_\alpha)(u_\alpha \otimes v_\alpha)^*\) for vectors \(u_\alpha, v_\alpha \in \C^d\).
+Any Hermitian matrix \(W \in M_{d^2}(\C)\) that is block-positive over all complex product vectors,
+\begin{equation}
+  (u \otimes v)^* W (u \otimes v) \ge 0 \qquad \forall u, v \in \C^d,
+  \label{eq:blockpos}
+\end{equation}
+therefore satisfies \(\Tr(W J(\Phi^2)) \ge 0\) whenever \(\Phi^2\) is entanglement-breaking.
+Exhibiting an integer symmetric matrix \(W\) satisfying \eqref{eq:blockpos} and \(\Tr(W K) < 0\) for \(K = N^2 J(\Phi^2)\) proves that \(J(\Phi^2)\) is entangled over \(\C^d \otimes \C^d\) and that \(\Phi^2\) is not entanglement-breaking.

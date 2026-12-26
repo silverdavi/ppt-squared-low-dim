@@ -1,0 +1,36 @@
+\section{Independent verification and trust boundary}
+\label{sec:verification}
+
+Because rational channel certificates rely on thousand-bit integer arithmetic and index-order conventions, we partition verification into four explicit layers (\cref{tab:trust}) and audit each layer against fail-closed tests.
+
+\input{tables/tab_trust_boundary}
+
+\subsection{Zero-float standard-library Python verification}
+\label{subsec:python}
+
+The \(\exactPyCount\) exact verification scripts in \texttt{analysis/} are checked by \texttt{ast\_audit.py} using Python's abstract syntax tree.
+Those scripts are \texttt{verify\_square\_exact.py}, \texttt{verify\_pair10\_square14\_exact.py}, \texttt{tamper\_test.py}, \texttt{ast\_audit.py}, and \texttt{verify\_lean\_sync.py}.
+The audit forbids floating-point literals, complex literals, true division (\texttt{/}), calls to \texttt{float}, \texttt{complex}, \texttt{eval}, or \texttt{exec}, and all imports outside a fixed integer-safe subset of the Python standard library (excluding \texttt{math}, \texttt{decimal}, \texttt{fractions}, \texttt{numpy}, and \texttt{scipy}).
+Integer square roots, factorials, binomial coefficients, Bareiss determinants, Cholesky-slack factorizations, conservative Schur eliminations, matrix multiplications, and \(\complexStressChecks\) deterministic \(\Z[i]^d\) complex product-vector positivity checks on each \(W_d\) run strictly in unbounded integer arithmetic.
+
+\subsection{Standalone Lean \leanVersion{} certificates}
+\label{subsec:lean}
+
+Two standalone Lean~\leanVersion{} files (\texttt{formal/PPT2SquareD10D11D12.lean} for \(d = 10, 11, 12\) and \texttt{formal/PPT2LowDimCounterexample.lean} for the \(d = 10\) pair and \(d = 13, 14\) squares) compile with zero external imports (\texttt{Mathlib} is not used), zero warnings, and zero errors under \texttt{lean -j 1 -M 4096}.
+Static scanning confirms the absence of \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, \texttt{axiom}, \texttt{unsafe}, \texttt{extern}, \texttt{implemented\_by}, and \texttt{partial}.
+\texttt{formal/CheckAxioms.lean} imports both compiled modules and prints the axiom dependencies of all \(\leanTotalTheorems\) declared theorems (\(\leanSqTheorems\) in \lean{PPT2SquareLowDim} and \(\leanLowDimTheorems\) in \lean{PPT2LowDim}).
+The \(\leanZeroAxiomTheorems\) concrete arithmetic sign theorems (\lean{coefficient\_check}, \lean{signed10}, \lean{signed11}, \lean{signed12} in \lean{PPT2SquareLowDim}, and \lean{signed10}, \lean{signed13}, \lean{signed14} in \lean{PPT2LowDim}) depend on zero axioms, and every remaining theorem depends only on subsets of the standard Lean axioms \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}.
+
+Inside the Lean kernel, \lean{coefficient\_\allowbreak check}, the ordered-field complex witness block-positivity and \(\frameRows\)-point pigeonhole theorems (\lean{square\_sum}, \lean{peak}, \lean{ten}, \lean{overlap}, \lean{block\_positive}, \lean{separates}, \lean{exclude}), the concrete integer sign inequalities, and the concrete \lean{ProductCone} exclusions are formally proved.
+Outside the kernel, \(\leanTotalEvals\) Lean \texttt{\#eval} checks (\(\leanSqEvals\) for \(d = 10, 11, 12\) and \(\leanLowDimEvals\) for the \(d = 10\) pair and \(d = 13, 14\) squares) replay the \(\frameMinors\)-minor frame check, trace-preservation and \(H\)-dominance check, conservative Schur elimination, and all \(\choiProbes\) Choi probes, each returning \texttt{true}.
+The script \texttt{analysis/verify\_lean\_sync.py} parses every integer literal from both Lean files and confirms exact bit-for-bit equality with all five JSON certificates in \texttt{data/}.
+The classical bridges connecting \lean{frameCheck} to \lean{Fits} (Cramer's rule), \lean{elimD} and \lean{checkD} to \(D \succ 0\) (Schur complement and Gershgorin theorems), and separable \(J(\Phi^2)\) to \lean{ProductCone} (Choi isomorphism and \citet{HorodeckiShorRuskai2003}) are verified mathematically and numerically in zero-float Python, not formalized end-to-end inside the Lean kernel.
+
+\subsection{End-to-end adversarial tamper suite}
+\label{subsec:tamper}
+
+To confirm that the verifier fails closed across every failure mode, \texttt{analysis/tamper\_test.py} runs \(\tamperTotal\) in-memory corruptions of \texttt{data/square10.json} directly through \texttt{verify\_square\_exact.py} with no inline harness assertions (\cref{tab:tamper}).
+Every vector triggers an explicit \texttt{AssertionError}.
+These corruptions include targeted attacks that preserve several valid invariants simultaneously, such as scaling a frame row by \(2\) (doubling all minors while breaking \(|r_{k,c}| \le 2^{\frameEntryExp}\)), perturbing an off-diagonal \(d\)-block symmetrically (preserving symmetry and \(\mathrm{TP}\) while breaking \(\IPT\)), setting an interior diagonal entry to \(+1\) (preserving strict positivity of all diagonals while breaking \(\mathrm{SPD}\)), shifting \(D_{0,0}\) by \(+1\) (breaking \(\mathrm{TP}\) alone), and adding depolarizing noise to the packed matrix \(B\) (preserving symmetry, \(\IPT\), \(\mathrm{SPD}\), and \(\mathrm{TP}\) while destroying \(\Tr(W K) < 0\)).
+
+\input{tables/tab_tamper}

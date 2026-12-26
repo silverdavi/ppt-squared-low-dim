@@ -1,0 +1,67 @@
+\section{Symmetric-block pencil deformation}
+\label{sec:deformation}
+
+The exterior-square construction of \citet{OpenAI2026} and \citet{Tomar2026} factors a non-entanglement-breaking \(\PPTsq\) composition through a six-dimensional intermediate space via \mbox{\(M_{10}(\C) \xrightarrow{\mathcal{F}} M_6(\C) \xrightarrow{\mathcal{G}} M_{10}(\C)\)}.
+Packing both the \(10\)-dimensional outer space \(V_{10}\) and the \(6\)-dimensional middle space \(V_6\) into a single ambient space \(\C^d\) forces them to overlap in at least \(s = 16 - d\) shared coordinates.
+At \(d = 10\), the overlap reaches \(s = 6\), \(V_6\) embeds inside \(V_{10}\), and the architecture hits its geometric floor.
+
+To build \(\mathcal{F}\) and \(\mathcal{G}\), let \(M(x) = \sum_{i=0}^{3} x_i M_i\) be a real \(6 \times 4\) matrix pencil with \(\pencilEntries\) entries.
+Index the \(10\) symmetric pairs \(0 \le i \le j < 4\) and the \(6\) alternating pairs \(0 \le a < b < 4\), and define \(15\) Kraus matrices \(F_{rs}(M) \in \R^{6 \times 10}\) (\(0 \le r < s < 6\)) with entries
+\begin{equation}
+  \bigl(F_{rs}(M)\bigr)_{(a,b),(i,j)} = \sum_{(k,\ell) \in \{(i,j),(j,i)\}^{\prime}} \bigl((M_k)_{r,a}(M_\ell)_{s,b} - (M_k)_{r,b}(M_\ell)_{s,a}\bigr),
+  \label{eq:extlift}
+\end{equation}
+where the prime denotes a single term \((i, i)\) when \(i = j\).
+Each \(F_{rs}(M)\) maps symmetric quadratic tensors in \(\R^{10}\) into exterior \(2\)-forms in \(\R^6\), while applying the Hodge star \(\star = (1, -1, 1, 1, -1, 1)\) on the six middle coordinates gives the return Kraus family \(G_{rs}(M) \in \R^{10 \times 6}\) with \((G_{rs})_{(i,j),c} = \star_c (F_{rs})_{5-c,(i,j)}\).
+The Gram Choi matrix \(J(\mathcal{F}(M)) = \sum_{r<s} \operatorname{vec}(F_{rs})\operatorname{vec}(F_{rs})^T\) is invariant under partial transpose whenever the six \(4 \times 4\) cross-Gram products are symmetric:
+\begin{equation}
+  M_i^T M_j - M_j^T M_i = 0, \qquad 0 \le i < j < 4.
+  \label{eq:iptvar}
+\end{equation}
+Equation~\eqref{eq:iptvar} imposes \(\iptEqs\) quadratic equations on the \(\pencilEntries\) entries of \(M\), cutting out the \(\IPT\) pencil variety.
+
+To place both \(\mathcal{F}\) and \(\mathcal{G}\) inside one channel on \(\C^d\) with \(d = 16 - s\) (\(s \in \{3, 4, 5, 6\}\)), split the coordinates into outer, shared, and pure-middle blocks
+\begin{equation}
+  \C^d = O \oplus S \oplus \Mmid, \qquad |O| = 10 - s,\quad |S| = s,\quad |\Mmid| = 6 - s.
+  \label{eq:decomp}
+\end{equation}
+Choose full-rank linear maps \(U \in \R^{s \times 6}\) and \(A \in \R^{10 \times s}\) projecting onto and lifting from \(S\), and require every Kraus operator to be symmetric on the shared \(s \times s\) block:
+\begin{equation}
+  U F_r(M) A = \bigl(U F_r(M) A\bigr)^T, \qquad r = 0, \dots, 14.
+  \label{eq:symblock}
+\end{equation}
+Completing \(U\) to \(H \in \mathrm{GL}_6(\R)\) and \(A\) to \(L \in \mathrm{GL}_{10}(\R)\) places \(Z_r = H F_r(M) L\) into the \((S \cup \Mmid) \times (S \cup O)\) block and \(Z_r^T\) into the \((S \cup O) \times (S \cup \Mmid)\) block of a symmetric matrix \(K_r \in \R^{d \times d}\) whose \(OO\) and \(\Mmid\Mmid\) corners vanish.
+When \eqref{eq:iptvar} and \eqref{eq:symblock} both vanish, transposing indices across the overlap \(S\) flips no sign, so the cross-block \(\IPT\) obstruction cancels identically for all \(h \in \R^6\) and \(\ell \in \R^{10}\):
+\begin{equation}
+  \sum_{r=0}^{14} \Bigl((h^T F_r A)_i (U F_r \ell)_j - (h^T F_r A)_j (U F_r \ell)_i\Bigr)
+  = \sum_{r=0}^{14} \Bigl((U F_r A)_{ji} - (U F_r A)_{ij}\Bigr)(h^T F_r \ell) = 0.
+  \label{eq:crosszero}
+\end{equation}
+Because this cross-block term vanishes, every active entry of \(J_{\mathrm{raw}} = \sum_{r=0}^{14} \operatorname{vec}(K_r)\operatorname{vec}(K_r)^T\) maps under partial transpose strictly into the empty \(OO\) and \(\Mmid\Mmid\) corners.
+Copying those entries across their four-element partial-transpose orbits fills only unused blocks with zero conflict, producing an exact \(\IPT\) matrix \(J_{\mathrm{ipt}}\).
+Adding \(\delta I_{d^2}\) on active coordinates and \(\Lambda I\) on \(OO \cup \Mmid\Mmid\) with \(\delta > \|B_{\mathrm{cross}}\|_2^2 / \Lambda\) makes \(J\) strictly positive definite by the Schur complement criterion.
+A routing filter \(s|_{V_6} = (H \star H^T)^{-1}\) and \(s|_O = \epsilon I_O\) with \(\epsilon^2 \Lambda^2 \ll \delta\) then suppresses two-step paths visiting \(O\) between channel applications while preserving the \(\mathcal{G} \circ \mathcal{F}\) action on \(V_{10} = S \cup O\).
+
+\input{tables/tab_deformation}
+
+With the base pencil \(M_0\) of \citet{OpenAI2026} frozen, three shared coordinates (\(s = 3\), \(d = 13\)) admit a direct wedge-basis alignment, whereas \(s = 4\) (\(d = 12\)) imposes \(\fixedObsEqs\) symmetry equations \eqref{eq:symblock} on only \(\fixedObsVars\) basis variables \((U, A)\), stalling at Jacobian rank \(\fixedObsRank\) and minimum residual \(\fixedObsRes\).
+Allowing the \(\pencilEntries\) entries of \(M\) to deform jointly with \((U, A)\) along the \(\iptEqs\)-equation \(\IPT\) variety \eqref{eq:iptvar} appears even more overdetermined by naive equation count at \(s = 5\) and \(s = 6\) (\(\defEqsTen\) equations in \(\defVarsTen\) variables at \(s = 6\)).
+Algebraic identities (syzygies) among the exterior-square lifts \(F_{rs}(M)\) on the \(\IPT\) variety make many symmetry equations redundant, dropping the Jacobian rank strictly below the \(\pencilEntries + 16s\) variable count for every \(s \in \{4, 5, 6\}\) (\cref{tab:deformation} and \cref{fig:deform}a).
+The combined system retains \(\defDofTwelve\) degrees of freedom (\(\defRankTwelve/\defVarsTwelve\)) at \(d = 12\), \(\defDofEleven\) degrees of freedom (\(\defRankEleven/\defVarsEleven\)) at \(d = 11\), and \(\defDofTen\) degrees of freedom (\(\defRankTen/\defVarsTen\)) at \(d = 10\).
+Smooth homotopy paths at relative Frobenius distance \(\defShiftTwelve\), \(\defShiftEleven\), and \(\defShiftTen\) from \(M_0\) preserve all \(\rootsTotal\) real rank-loss points \((x_j, k_j)\) satisfying \(M^*(x_j) k_j = 0\).
+At \(d = 10\), the shared overlap \(s = 6\) exhausts the six-dimensional middle space so \(\Mmid = \emptyset\), removing the large \(\Mmid\Mmid\) stabilization block and cutting the normalizer from \(\nbitsEleven\) to \(\nbitsTen\) bits (\cref{fig:deform}b).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_pencil_deformation}
+  \caption{\textbf{Joint \(\IPT\) pencil deformation eliminates the middle subspace at \(d = 10\) and cuts the certificate size relative to \(d = 11\) and \(d = 12\).}
+  \textbf{a}, Ambient coordinate decomposition \(\C^d = O \oplus S \oplus \Mmid\) for \(d = 13, 12, 11, 10\), partitioned into outer \(O\) (dusty blue), shared \(S\) (terracotta), and pure-middle \(\Mmid\) (gold) coordinates.
+  Annotations give Jacobian rank over variable count and remaining degrees of freedom (dof) on the joint \(\IPT\)-symmetry manifold.
+  \textbf{b}, Exact integer bit lengths across \(d = 10, 11, 12, 13\) for the Cholesky-slack shift (dusty blue), trace-preserving normalizer \(N\) (terracotta), and minimum conservative Schur pivot (dark umber), with self-contained JSON sizes on the horizontal axis.
+  Eliminating \(\Mmid\) at \(d = 10\) drops \(N\) from \(\nbitsEleven\) to \(\nbitsTen\) bits and the JSON file from \(\sizeMbTwelve\)\,MB to \(\sizeMbTen\)\,MB.
+  Source: \texttt{data/deformation\_summary.json} and \texttt{analysis/metrics.json}.}
+  \label{fig:deform}
+\end{figure}
+
+To convert each numerical solution into an exact rational channel, damped Gauss-Newton in multi-precision arithmetic refines \((M^*, U, A)\) and all \(\rootsTotal\) rank-loss points, selects the \(\frameRows\)-of-\(\rootsTotal\) subset maximizing the minimum \(10 \times 10\) frame minor (dropping root \(7\) in all three dimensions), computes the strictly positive Perron-Frobenius eigenmatrix of the adjoint by squaring the \(\binom{d+1}{2}\)-dimensional symmetric transfer operator, applies the similarity transform, and rounds the packed matrix and outer filters to integers.
+No numerical refinement residual enters the proof, because every certificate is verified directly from its exact integers.
