@@ -4,6 +4,8 @@ type: software
 title: "Exact rational trace-preserving PPT^2 counterexamples in dimensions 10 through 13"
 version: "1.0.0"
 date-released: "2026-12-26"
+doi: "10.5281/zenodo.25665809"
+repository-code: "https://github.com/silverdavi/ppt-squared-low-dim"
 license: "MIT"
 authors:
   - family-names: "Silver"

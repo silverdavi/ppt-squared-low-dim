@@ -1,6 +1,11 @@
 # Exact rational trace-preserving \(\mathrm{PPT}^2\) counterexamples in dimensions 10 through 13
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25665809.svg)](https://doi.org/10.5281/zenodo.25665809)
+
 Self-contained integer certificates, pure-stdlib zero-float Python verifiers, a 14-vector end-to-end adversarial tamper suite, standalone Lean 4.36.0 proofs, and modular LaTeX manuscript source proving the existence of exact rational, strictly positive-definite, trace-preserving, non-unital single-channel \(\mathrm{PPT}^2\) counterexamples on \(M_d(\mathbb{C})\) for \(d \in \{10, 11, 12, 13\}\).
+
+- GitHub repository: https://github.com/silverdavi/ppt-squared-low-dim
+- Zenodo archive (concept DOI): https://doi.org/10.5281/zenodo.25665809
 
 At \(d = 10\), a single squared trace-preserving \(\mathrm{PPT}\) channel matches the local dimension of the September 2026 two-channel pair and attains the geometric floor of the \(M_{10} \to M_6 \to M_{10}\) exterior-square architecture.
 Self-contained integer certificates for the dimension 14 single-channel square and dimension 10 two-channel pair are included in `data/pair10_and_square14.json`.
